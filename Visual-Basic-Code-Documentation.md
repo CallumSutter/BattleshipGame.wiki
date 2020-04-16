@@ -129,7 +129,7 @@ Draws the Game menu to the screen
 ### DrawSettings()
 Draws the settings menu to the screen.
 ### DrawButtons()
-Draw the buttons associated with a top level menu.
+Draw the buttons associated with a top-level menu.
 ### IsMouseOverButton()
 Determined if the mouse is over one of the button in the main menu.
 ### PerformMenuAction()
@@ -159,5 +159,108 @@ Draws the message to the screen
 ### DrawBackground()
 Draws the background for the current state of the game
 
+# File inside /src/model
 
+## AIHardPlayer
+### GenerateCoords()
+GenerateCoords will call upon the right methods to generate the appropriate shooting coordinates
+### TargetCoords()
+TargetCoords is used when a ship has been hit and it will try and destroy this ship
+### SearchCoords()
+SearchCoords will randomly generate shots within the grid as long as it's not hit that tile already
+### ProcessShot()
+ProcessShot is able to process each shot that is made and call the right methods belonging to that shot. For example, if its a miss = do nothing, if it's a hit = process that hit location
+### ProcessDestroy()
+ProcessDetroy is able to process the destroyed ships targets and remove _LastHit targets. It will also call RemoveShotsAround to remove targets that it was going to shoot at
+### RemoveShotsAround()
+RemoveShotsAround will remove targets that belong to the destroyed ship by checking if the source of the targets belongs to the destroyed ship. If they don't put them on a new stack. Then clear the targets stack and move all the targets that still need to be shot at back onto the targets stack
+### ProcessHit()
+ProcessHit gets the last hit location coordinates and will ask AddTarget to create targets around that location by calling the method four times each time with a new location around the last hit location. It will then set the state of the AI and if it's not Searching or targetingShip then start ReOrderTargets.
+### ReOrderTargets()
+ReOrderTargets will optimise the targeting by re-order in the stack that the targets are in. By putting the most important targets at the top they are the ones that will be shot at first.
+### MoveToTopOfStack()
+MoveToTopOfStack will re-order the stack by checking the coordinates of each target If they have the right column or row values it will be moved to the _Match stack else put it on the _NoMatch stack. Then move all the targets from the _NoMatch stack back on the _Targets stack, these will be at the bottom making them less important. The move all the targets from the _Match stack on the _Targets stack, these will be on the top and will therefor be shot at first
+### AddTarget()
+AddTarget will add the targets it will shoot onto a stack
 
+## AIMediumPlayer
+The AIMediumPlayer is a type of AIPlayer where it will try and destroy a ship if it has found a ship
+
+## AIPlayer
+The AIPlayer is a type of player. It can randomly deploy ships, it also has the functionality to generate coordinates and shoot at tiles
+
+## AttackResult
+AttackResult gives the result after a shot has been made.
+
+## BattleShipGame
+The BattleShipsGame controls a big part of the game. It will add the two players to the game and make sure that both players ships are all deployed before starting the game. It also allows players to shoot and swap turns between player. It will also check if players are destroyed.
+### AttackCompletedHandler()
+The attack delegate type is used to send notifications of the end of an attack by a player or the AI.
+### AddDeployedPlayer()
+AddDeployedPlayer adds both players and will make sure that the AI player deploys all ships
+### CompleteDeployment()
+Assigns each player the other's grid as the enemy grid. This allows each player to examine the details visible on the other's sea grid.
+### Shoot()
+The shoot will swap between players and check if a player has been killed. It also allows the current player to hit on the enemy grid.
+
+## ISeaGrid
+### HitTile()
+Mark the indicated tile as shot.
+
+## Player
+Player has its own _PlayerGrid, and can see an _EnemyGrid, it can also check if all ships are deployed and if all ships are destroyed. A Player can also attach.
+### Game()
+Returns the game that the player is part of.
+### Enemy()
+Sets the grid of the enemy player
+### EnemyGrid()
+The EnemyGrid is a ISeaGrid because you shouldn't be allowed to see the enemies ships
+### PlayerGrid()
+The PlayerGrid is just a normal SeaGrid where the players ships can be deployed and seen
+### ReadyToDeploy()
+ReadyToDeploy returns true if all ships are deployed
+### GetShipEnumerator()
+Makes it possible to enumerate over the ships the player
+### Shoot()
+Shoot at a given row/column
+
+## SeaGrid
+The SeaGrid is the grid upon which the ships are deployed.
+### Item()
+Show the tile view
+### AllDeployed()
+AllDeployed checks if all the ships are deployed
+### MoveShip()
+MoveShips allows for ships to be placed on the seagrid
+### AddShip()
+AddShip add a ship to the SeaGrid
+### HitTile()
+HitTile hits a tile at a row/col, and whatever tile has been hit, a result will be displayed.
+
+## SeaGridAdapter
+The SeaGridAdapter allows for the change in a sea grid view. Whenever a ship is presented it changes the view into a sea tile instead of a ship tile.
+### MyGrid_Changed()
+MyGrid_Changed causes the grid to be redrawn by raising a changed event
+### HitTile()
+HitTile calls upon _MyGrid to hit a tile at the row, col
+
+##Ship
+### AddTile()
+Add tile adds the ship tile
+### Remove()
+Remove clears the tile back to a sea tile
+### Deployed()
+Record that the ship is now deployed.
+
+## Tile
+Tile knows its location on the grid, if it is a ship and if it has been shot before
+### Shot()
+Has the tile been shot?
+### Row()
+The row of the tile in the grid
+### Ship()
+Ship allows for a tile to check if there is ship and add a ship to a tile
+### ClearShip()
+Clearship will remove the ship from the tile
+### Shoot()
+Shoot allows a tile to be shot at, and if the tile has been hit before it will give an error
