@@ -6,5 +6,4 @@
 * There are the case when even all the ship placed on the board, the game is not allowed the player to play 
 * After placing all the ships, there is an error of misplaced ship and it is not fit
 * The back button is not working
-* Some comments inside the code is not really valuable. 
 * You can play the game without a play button.
