@@ -3,7 +3,8 @@
 * The movement system when placing the ship is broken
 * Rotate function does not work
 * The randomize function for placing the ship is incorrect
-* There are the case when even all the ship placed on the board, the game is not allowed player to play 
+* There are the case when even all the ship placed on the board, the game is not allowed the player to play 
 * After placing all the ships, there is an error of misplaced ship and it is not fit
 * The back button is not working
 * Some comments inside the code is not really valuable. 
+* You can play the game without a play button.
