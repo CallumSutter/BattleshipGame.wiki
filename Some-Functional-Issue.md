@@ -7,3 +7,4 @@
 * After placing all the ships, there is an error of misplaced ship and it is not fit
 * The back button is not working
 * You can play the game without a play button.
+* For game state, discovering, and ending game state, there is no credits
