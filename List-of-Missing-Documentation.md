@@ -1,0 +1,23 @@
+### GameController.vb
+`PlayHitSequence(ByVal row As Integer, ByVal column As Integer, ByVal showAnimation As Boolean)`
+`PlayMissSequence(ByVal row As Integer, ByVal column As Integer, ByVal showAnimation As Boolean)`
+### GameResource.vb
+`LoadFonts()`
+`LoadImages()`
+`LoadSounds()`
+`ShowLoadingScreen()`
+`PlaySwinGameIntro()`
+`ShowMessage(ByVal message As String, ByVal number As Integer)`
+`EndLoadingScreen(ByVal width As Integer, ByVal height As Integer)`
+`NewFont(ByVal fontName As String, ByVal filename As String, ByVal size As Integer)`
+`NewImage(ByVal imageName As String, ByVal filename As String)`
+`NewTransparentColorImage(ByVal imageName As String, ByVal fileName As String, ByVal transColor As Color)`
+`NewTransparentColourImage(ByVal imageName As String, ByVal fileName As String, ByVal transColor As Color)`
+`NewSound(ByVal soundName As String, ByVal filename As String)`
+`NewMusic(ByVal musicName As String, ByVal filename As String)`
+`FreeFonts()`
+`FreeImages()`
+`FreeSounds()`
+`FreeMusic()`
+`FreeResources()`
+###
