@@ -31,9 +31,9 @@
 * `DrawAnimations()`
 * `DrawAnimationSequence()`
 ### Player.vb
-`RandomizeDeployment()`
-`ReadOnly Property Score()`
-`ReadOnly Property Hits()`
-`ReadOnly Property IsDestroyed()`
+* `RandomizeDeployment()`
+* `ReadOnly Property Score()`
+* `ReadOnly Property Hits()`
+* `ReadOnly Property IsDestroyed()`
 
 
