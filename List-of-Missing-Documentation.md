@@ -35,5 +35,8 @@
 * `ReadOnly Property Score()`
 * `ReadOnly Property Hits()`
 * `ReadOnly Property IsDestroyed()`
-
+### Ship.vb
+* `ReadOnly Property Column()`
+* `ReadOnly Property Direction()`
+* `ReadOnly Property IsDestroyed()`
 
