@@ -1,12 +1,10 @@
+
 Iteration 1:
 To fix known bugs
- implement features 1 - 3
+ implement features 1 - 7
 
 Iteration 2:
 Troubleshoot any problems/bugs from previous iteration
-Implement features 4-5
+Implement features 7-10
 
-Iteration 3:
-Troubleshoot any problems/bugs from previous iteration
-Implement feature 6 
-
+Refer to trello for tasks
